@@ -1,0 +1,76 @@
+.top { position: relative; }
+.hero {
+  --em: min(15.5vw, 37svh);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 540px;
+  overflow: clip;
+  background: radial-gradient(70% 90% at 40% 24%, #541b2a, var(--bg) 80%);
+}
+.lit-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.lit-canvas.is-lit { opacity: 1; }
+
+.hero-text {
+  position: absolute;
+  inset: auto var(--gutter) clamp(28px, 6.5svh, 74px);
+}
+/* LitText.tsx reads each letter's position from this heading and draws it lit */
+.hero-name {
+  font-size: var(--em);
+  font-weight: 350;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  margin-left: -0.055em;
+  white-space: nowrap;
+}
+.hero-name span { display: block; }
+.motion :is(.hero-name, .contact-title) { opacity: 0; animation: show 0.6s 3s forwards; }
+.has-light :is(.hero-name, .contact-title) { animation: none; }
+.is-plain :is(.hero-name, .contact-title) { opacity: 1; animation: none; }
+.motion .hero-side { visibility: hidden; animation: show 0.6s 4s forwards; }
+@keyframes show { to { opacity: 1; visibility: visible; } }
+
+/* Sits in the space beside the shorter second line */
+.hero-side {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--em) * 0.115);
+  width: min(46%, calc(110px + 28vw));
+}
+.hero-side > p { font-size: clamp(17px, 1.5vw, 24px); line-height: 1.4; text-wrap: pretty; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(16px, 3svh, 30px); }
+
+/* Slides over the first screen, which stays put underneath */
+.intro { position: relative; z-index: 1; background: var(--bg); box-shadow: 0 -30px 80px rgb(0 0 0 / 0.45); padding-block: clamp(90px, 13vw, 210px) clamp(70px, 9vw, 150px); }
+.statement {
+  max-width: 21em;
+  font-size: clamp(27px, 3.7vw, 58px);
+  font-stretch: 116%;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  text-wrap: pretty;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(20px, 3vw, 48px);
+  margin-top: clamp(54px, 7vw, 110px);
+}
+.facts > div { padding-top: 18px; }
+.facts dt { color: var(--text-2); }
+.facts dd { margin-top: 4px; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.4; text-wrap: balance; }
+
+@media (max-width: 900px) {
+  .hero { --em: min(15.4vw, 19svh); }
+  .hero-text { top: 31svh; display: flex; flex-direction: column; gap: 4svh; }
+  .hero-side { position: static; display: flex; flex: 1; flex-direction: column; justify-content: space-between; width: auto; }
+  .hero-side > p { max-width: 24em; }
+  .hero-side > p { font-size: 19px; }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}

@@ -1,0 +1,48 @@
+@page { size: A4; margin: 0; }
+html:has(.cv), body:has(.cv) { background: #fff; color-scheme: light; }
+
+.cv {
+  width: min(210mm, 100%);
+  margin: 0 auto;
+  padding: 13mm 16mm 8mm;
+  background: #fff;
+  color: #241318;
+  font-size: 10pt;
+  line-height: 1.37;
+}
+.cv a { color: inherit; text-decoration-color: #c9a9af; text-underline-offset: 0.18em; }
+.cv header { margin-bottom: 5mm; }
+.cv h1 {
+  margin-bottom: 3mm;
+  color: #4a1522;
+  font-size: 33pt;
+  font-stretch: 125%;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.cv header ul { display: flex; flex-wrap: wrap; gap: 1mm 7mm; margin-top: 2.2mm; }
+.cv section {
+  display: grid;
+  grid-template-columns: 31mm minmax(0, 1fr);
+  padding-block: 3.4mm 3.8mm;
+  border-top: 0.3mm solid #4a1522;
+}
+.cv h2 { color: #4a1522; font-size: 10pt; font-weight: 600; letter-spacing: 0; line-height: 1.37; }
+.cv strong { font-weight: 650; }
+.cv-row { display: flex; justify-content: space-between; gap: 6mm; }
+.cv-row + .cv-row { margin-top: 1.5mm; }
+.cv-row p:first-child span { display: block; }
+.cv-row p:last-child { flex: none; }
+.cv-row span, .cv-row p:last-child, .cv-project p:last-child { color: #64494f; }
+.cv-project + .cv-project { margin-top: 2.8mm; }
+.cv dl div { display: grid; grid-template-columns: 46mm minmax(0, 1fr); }
+.cv dt { font-weight: 650; }
+
+@media (max-width: 640px) {
+  .cv { padding: 28px 20px; font-size: 16px; }
+  .cv h1 { font-size: 40px; }
+  .cv section, .cv dl div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 16px; }
+  .cv dl div { padding-block: 4px; gap: 0; }
+  .cv-row { flex-direction: column; gap: 0; }
+}

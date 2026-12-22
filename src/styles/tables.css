@@ -1,0 +1,99 @@
+/* Experience, skills and education: the same quiet table */
+.block { padding-block: clamp(80px, 10vw, 170px) 0; }
+.block-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 60px; }
+.block-head .lead { max-width: 24em; padding-bottom: 0.5em; }
+
+.chart { position: relative; }
+.years, .roles li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) 190px;
+  gap: 0 clamp(24px, 4vw, 70px);
+}
+.years { height: 62px; margin-top: clamp(30px, 4vw, 64px); }
+.years > div { grid-column: 2; position: relative; }
+.years > div > span { position: absolute; bottom: 10px; padding-left: 9px; color: var(--text-2); font-size: 16px; line-height: 1; }
+/* The date line: hangs from the years row across the whole chart */
+.sweep {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 100%;
+  height: var(--chart, 0);
+  border-left: 1px solid var(--aqua);
+}
+.sweep p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 0 3px 12px;
+  background: var(--bg);
+  color: var(--aqua);
+  font-size: 16px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sweep b { font-weight: 550; }
+.sweep.is-flipped p { right: 0; left: auto; padding: 3px 12px 3px 0; }
+html:not(.motion) .sweep { display: none; }
+
+.roles li { align-items: center; transition: opacity 0.35s; }
+.roles .role { transition: translate 0.7s var(--slow); }
+.motion .roles .when { transition: opacity 0.5s; }
+.motion .roles .is-ahead .when { opacity: 0.4; }
+.roles li:last-child { border-bottom: 1px solid var(--line); }
+@media (hover: hover) {
+  .roles:hover li:not(:hover) { opacity: 0.42; }
+  .roles li:hover .role { translate: 14px 0; }
+}
+.role { padding-block: clamp(18px, 1.75vw, 28px); }
+.role h3 { font-size: clamp(22px, 1.95vw, 31px); font-weight: 350; letter-spacing: -0.025em; line-height: 1.15; }
+.role p { margin-top: 5px; color: var(--text-2); }
+.when { text-align: right; }
+.when p:last-child { color: var(--text-2); }
+
+.bar { position: relative; align-self: stretch; }
+.bar i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+.bar b { position: absolute; top: 50%; height: 4px; margin-top: -2px; background: var(--text); transform-origin: 0 50%; }
+.is-now .bar b { background: var(--aqua); box-shadow: 0 0 18px rgb(163 224 232 / 0.55); }
+.is-now .bar b::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--aqua);
+}
+.is-now .when p:first-child { color: var(--aqua); }
+
+.skills, .education { margin-top: clamp(36px, 4.6vw, 72px); border-bottom: 1px solid var(--line); }
+.skills > div, .education li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px clamp(24px, 4vw, 70px);
+  padding-block: clamp(18px, 1.9vw, 30px);
+}
+.skills dt, .edu-when { color: var(--text-2); }
+.skills ul { display: flex; flex-wrap: wrap; gap: 4px clamp(22px, 3vw, 50px); }
+.skills li { cursor: default; font-size: clamp(24px, 2.4vw, 41px); font-stretch: 118%; font-weight: 300; letter-spacing: -0.03em; line-height: 1.25; }
+.education li { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr) 110px; }
+.education h3 { font-size: clamp(22px, 1.95vw, 31px); font-weight: 350; letter-spacing: -0.025em; line-height: 1.15; }
+.education div p { margin-top: 5px; color: var(--text-2); }
+.edu-result { text-align: right; }
+
+@media (max-width: 900px) {
+  .years { display: none; }
+  .chart { margin-top: 32px; }
+  .roles li { grid-template-columns: minmax(0, 1fr); padding-block: 18px 20px; }
+  .role { padding: 0; }
+  .when { order: 1; display: flex; justify-content: space-between; margin-top: 10px; text-align: left; }
+  .bar { order: 2; height: 14px; margin-top: 12px; border-bottom: 1px solid var(--line); }
+  .bar i { display: none; }
+  .bar b { top: auto; bottom: -2px; }
+  .skills > div, .education li { grid-template-columns: minmax(0, 1fr); }
+  .edu-result { text-align: left; }
+  .edu-result:empty { display: none; }
+}

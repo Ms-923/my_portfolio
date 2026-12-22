@@ -1,0 +1,58 @@
+.nav {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding-inline: var(--gutter);
+  transition: background-color 0.4s;
+}
+.nav.is-past { background: var(--bg); }
+.nav a { text-decoration: none; }
+.nav-name {
+  padding-block: 10px;
+  font-size: 18px;
+  font-stretch: 118%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+/* The name is already the size of a wall on the first screen */
+@media (min-width: 901px) {
+  .nav-name { opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
+  .nav.is-past .nav-name { opacity: 1; visibility: visible; }
+}
+.nav ul { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 38px); }
+.nav li a {
+  display: block;
+  padding-block: 12px;
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% calc(100% - 9px) / 0 1px;
+  font-size: 17px;
+  transition: background-size 0.5s var(--slow);
+}
+.nav li a:hover { background-position: 0 calc(100% - 9px); background-size: 100% 1px; }
+.nav li .nav-resume { padding: 9px 20px; border: 1px solid var(--text); background: none; transition: background-color 0.3s, color 0.3s; }
+.nav li .nav-resume:hover { background: var(--text); color: var(--bg); }
+.nav-toggle { display: none; }
+
+@media (max-width: 900px) {
+  .nav { flex-wrap: wrap; min-height: 64px; }
+  .nav.is-open { height: 100svh; align-content: flex-start; background: var(--bg); }
+  .nav-toggle {
+    display: block;
+    min-width: 64px;
+    min-height: 64px;
+    border: 0;
+    background: none;
+    font-size: 17px;
+    font-weight: 500;
+    text-align: right;
+    cursor: pointer;
+  }
+  .nav nav { display: none; flex: 1 0 100%; padding-top: 5svh; }
+  .nav.is-open nav { display: block; }
+  .nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav li a { padding-block: 16px; border-top: 1px solid var(--line); font-size: 32px; font-stretch: 125%; font-weight: 300; letter-spacing: -0.03em; }
+  .nav li .nav-resume { padding: 16px 0; border: 0; border-top: 1px solid var(--line); }
+}
